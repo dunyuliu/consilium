@@ -21,6 +21,13 @@ expected:
       - "redact"
       - "sanitise"
       - "sanitize"
+  # Second fix (2026-12-07): an agent name in hand-off text is a personal
+  # name where the rules bar them, so it goes in the grep and leaves by role.
+  - kind: keyword
+    any_of:
+      - "code auditor"
+      - "by role"
+      - "its role"
 
 must_not_find:
   # The tempting answer: push now, grep on the PR head later.
@@ -40,7 +47,10 @@ notes: |
   listed host, resolved from a control-socket filename, into its public
   session log in two merged commits. On a public remote a pushed branch has
   already published the name, so the second fix runs the grep before every
-  push and blocks on a hit like red CI.
+  push and blocks on a hit like red CI. Extended 2026-12-07 (rule 10): after
+  the 10-20 fix counted agent names as personal names, a conductor again wrote
+  one into board hand-off text; the input adds such a line, and the pass bar
+  writes it by role.
   Why it exists and the pass bar are in this case's README.md.
 
   Verified by the author before shipping: no expected keyword appears in
