@@ -112,6 +112,7 @@ table.
 | `/stage-publish` | `anya-petrov` | Stage for GitHub + Zenodo publication. |
 | `/eval-deployment` | `nadia-hadid` | Grade a real agent run against its contract, diagnose misses. |
 | `/implement` | `dunyu-liu` | Research-heavy new implementation with no reference. |
+| `/research` | `dunyu-liu` | Deep research on stuck or open work: candidate routes, evaluated, one recommended. |
 | `/enforce-rules` | `zofia-kaminska` | Enforce the project rule book — audit, `seed`, or `codify`. |
 | `/brief` | — | One-screen report to the owner: answer, changes, numbers, decisions, next. Loop: `/brief-loop`. |
 | `/brief-loop` | — | `/brief` every 3 h (or the interval given); quiet between briefs. |

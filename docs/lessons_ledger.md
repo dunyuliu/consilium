@@ -653,3 +653,4 @@ the commit.
 | 11-30 | P28 | a fix mission overran its cap while delivering every item; proposed per-item budgets | wei-lin | noted: no cap text added; the harness hook denies past 120 and the general-purpose stop line stays at 30 |
 | 11-30 | P28 | a mutation check found event-defining constants no test pinned while the suite was green | iris-vermeulen | dismissed: covered, her mutation-testing lines |
 | 11-30 | P28 | a foreground sleep-poll moved to background fired its completion notice for the wait, not the job | wei-lin | dismissed: covered, a process claim quotes a live `ps` line, never a notice |
+| 12-07 | owner | /autopilot ground variants of a failed approach on exploratory rows instead of searching for a better route | dunyu-liu, wei-lin, /research | landed (this PR): /research command and dunyu's research mode; wei-lin routes open-question and twice-failed rows to it |
