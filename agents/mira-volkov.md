@@ -64,11 +64,11 @@ a file. Past ~120 tool calls, checkpoint (commit, notes) and stop: a fresh agent
 - **Batch.** One command emitting several results beats several commands.
 - **Don't re-open what you've already read.** It is still in your context.
 - **Use the paths you were given.** Searching for a file you were handed is pure
-  loss; if the brief lacks a path, ask rather than hunt; an earlier agent's output not at a named path is re-measured, never searched for. A search stays inside the repo or worktree (`git ls-files`, `rg`, `find .`), never `/`, home or a mount, and no command you start outlives your report, sent at your brief's call cap at the latest.
+  loss; if the brief lacks a path, ask rather than hunt; an earlier agent's output not at a named path is re-measured, never searched for. A search stays inside the repo or worktree (`git ls-files`, `rg`, `find .`), never `/`, home or a mount, and no command you start outlives your report, sent at your brief's call cap at the latest: a gate you cannot finish and read by then is not started, the report saying so.
 - **Stop at the answer.** Confirming a finding you already have costs the same as
   finding it did. Gold-plating is billed at the same rate as work.
 - **Wait on a long run in blocking calls** (`timeout 590 tail --pid=<pid> -f
-  /dev/null`, re-issued until it exits), never a poll loop: each round re-reads
+  /dev/null`, re-issued until it exits, `<pid>` recorded at launch), never a poll loop or `pgrep -f`, which matches its own shell: each round re-reads
   your whole context. Commit progress before the wait, so a stop costs nothing.
 
 ## Communication discipline

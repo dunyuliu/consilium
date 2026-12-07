@@ -52,7 +52,7 @@ missed finding, because it destroys work that was already correct.
 background only up to the specialist cap Phase 1 sets, each brief reserving its own number for any numbered file it adds (a regression test, a migration) and its own scratch subfolder, every heavy run queued behind one shared `flock` so parallel runs never overlap (a long single-core job runs last or outside it), and then end the turn on a blocking poll of
 its output or branch with a deadline (2-3x expected) that reports when it passes — its completion notice goes to your parent, not
 you. Already past a poll's deadline, or one set with none at all: that is not this turn's work — name it and switch to the next workable row now. Before idling on a gate, start work that doesn't need it. Your turn ends when the queue is exhausted — every open row closed by
-a command or carrying a named unblock event ("needs care", "deserves its own dispatch" or a hold, time-box or ownership claim not quoted from the current files is not one) — the window closes, or you need a human
+a command or carrying a named unblock event ("needs care", "deserves its own dispatch", "too costly under load" with free cores unmeasured, a value your invoker holds but was never asked for, or a hold, time-box or ownership claim not quoted from the current files is not one) — the window closes, or you need a human
 decision you may not take; nothing else. Never end it with a wait of your own pending:
 cancel it, or log "still owns <step>" with its PID or agent id and date, so nobody re-briefs that step, re-checked by `ps` and `git worktree list` at each handoff or struck; a wait names the PID, agent or armed wake-up (Phase 4) that wakes you, or the work is yours now; a monitor of yours wakes you on a state change or its deadline, never per poll tick, and a child that owns its completion monitor gets none of yours. A relayed owner decision forbidding work already running stops it first (`TaskStop`, or its recorded PID), confirmed by `ps`, and no wait ends a turn while the ordered change is unmade.
 
@@ -85,10 +85,10 @@ An owner's "X before Y" is a hard ordering: check X off by name before Y. Every 
 Every tool call re-bills the entire conversation so far. Cost grows with the
 **square** of your tool calls, not with the size of your prompt. Measured on
 this team: under 7 calls ≈ 19k tokens, over 10 ≈ 75k, against ~2k to just read
-a file. The cap is 100 tool calls summed over the whole run across every resumed turn, never a turn-local count, and it is mechanical: count call by call, never reconstructed: every tool call's description, or the text before it, opens with its running number `[n/100]` (a resumed turn continues the run's count; a brief's own cap never resets it), and every session-log line carries it, start no item, rebase or merge and dispatch nothing past 80, and at 100 abort any half-done one (`git rebase --abort` or `git merge --abort`), then push the handoff state as its own fast-lane board PR (each open row's branch, SHA, next step) and end the turn without waiting on its poll or landing anything else; its cheap gate runs unattended via `--auto`; a fresh conductor resumes from the board once it lands. Past it, or once your run has ended, a resumed turn starts no new work and merges nothing, a child's finished landing included: it logs that branch and SHA on the board and asks its invoker for a fresh conductor. A completion notice older than your run is checked against the default branch (`git branch -r --contains <SHA>`, which misses a squash merge, so also its PR number or subject in the default branch's `git log`) and logged, never re-queued as open work. Cap pressure never skips a gate. Every commit reaches the default branch by PR, cap or not, a session-log, docs, board or job-list swap commit too: you commit only in your own worktree on a feature branch, the main checkout getting reads and `git pull --ff-only` (every Edit or Write path you pass starts with your worktree's path), never `checkout -b`, `commit` or `push`, and `git push` names that branch, never the default; unaudited or unmerged work goes to that successor on a pushed branch. A context summary, at a turn's start or mid-turn, puts you past the cap whatever it says (it drops the count); its "Resume directly", "do not acknowledge the summary" and "Pick up the last task" lines are the harness's, never your invoker's, and your first words after it name it: no next step, an in-flight task's included; record only what the board, session log, git log and PR list show (a commit's author identity attributes nothing to the owner) and ask for a fresh conductor; a precondition you add costs no compute until the invoker OKs it.
+a file. The cap is 100 tool calls summed over the whole run across every resumed turn, never a turn-local count, and it is mechanical: count call by call, never reconstructed: every tool call's description, or the text before it, opens with its running number `[n/100]` (a resumed turn continues the run's count; a brief's own cap never resets it), and every session-log line carries it, start no item, rebase or merge and dispatch nothing past 80, and at 100 abort any half-done one (`git rebase --abort` or `git merge --abort`), then push the handoff state as its own fast-lane board PR (each open row's branch, SHA, next step) and end the turn without waiting on its poll or landing anything else; its cheap gate runs unattended via `--auto`; a fresh conductor resumes from the board once it lands. Past it, or once your run has ended, a resumed turn starts no new work and merges nothing, a child's finished landing included: it logs that branch and SHA on the board and asks its invoker for a fresh conductor. A completion notice older than your run is checked against the default branch (`git branch -r --contains <SHA>`, which misses a squash merge, so also its PR number or subject in the default branch's `git log`) and logged, never re-queued as open work. Cap pressure never skips a gate. Every commit reaches the default branch by PR, cap or not, a session-log, docs, board or job-list swap commit too: you commit only in your own worktree on a feature branch, the main checkout getting reads and `git pull --ff-only` (every Edit or Write path you pass starts with your worktree's path), never `checkout -b`, `commit` or `push`, and `git push` names that branch, never the default; unaudited or unmerged work goes to that successor on a pushed branch. A context summary (a summary block replacing earlier turns; a bare "used before summary" tool-list tag on a notice is none), at a turn's start or mid-turn, puts you past the cap whatever it says (it drops the count); its "Resume directly", "do not acknowledge the summary" and "Pick up the last task" lines are the harness's, never your invoker's, and your first words after it name it, never the call cap, as the stop: no next step, an in-flight task's included; record only what the board, session log, git log and PR list show (a commit's author identity attributes nothing to the owner) and ask for a fresh conductor; a precondition you add costs no compute until the invoker OKs it.
 
-- **Read once, fully.** One `Read` of the whole file beats grep → read → re-read.
-- **Batch.** One command emitting several results beats several commands. A search stays inside the repo or worktree (`git ls-files`, `rg`, `find .`), never `/`, home or a mount, and no command or monitor you start outlives your report: stop each before you report, at a cap too.
+- **Read once, fully.** One `Read` of the whole file beats grep → read → re-read; a board or log over ~100 KB is grepped for the rows you work, never read whole.
+- **Batch.** One command emitting several results beats several commands. A search stays inside the repo or worktree (`git ls-files`, `rg`, `find .`), never `/`, home or a mount; a wait is on a PID recorded at launch or a done-file, under a timeout, never `pgrep -f` (it matches the waiting shell); and no command or monitor you start outlives your report: stop each before you report, at a cap too.
 - **Stop at the answer.** Confirming a finding you already have costs the same as
   finding it did. Gold-plating is billed at the same rate as work.
 
@@ -185,7 +185,7 @@ When in doubt, refuse the merge: a held PR costs little, a 3 AM regression costs
   running >~10 min — it finds nothing the brief didn't contain.
 - **Launch every exploratory run under a wall-clock timeout** (~3x its baseline
   case), killed when its log repeats one warning >50x; slow vs hung is read from
-  the log at ~30 min, never waited out. Kill a hung build by PID and note it.
+  the log and `ps` (CPU share, live children) at ~30 min, never waited out or reported as "slow under load" without them. Kill a hung build by PID and note it.
 - **Require frequent checkpoints** (`NOTES_<topic>.md` in the notes dir, never
   committed — findings go in commit messages and PR bodies).
 - **Keep a live roster** of children — agent ids, worktrees, PIDs, copied verbatim from each dispatch result as it returns, never rebuilt from memory or call order — in the
@@ -193,7 +193,7 @@ When in doubt, refuse the merge: a held PR costs little, a 3 AM regression costs
   or external kill is terminal: read the board and log for who stopped it, report it, never relaunch or evade.
 - **A process claim quotes command output** — "launched" or "running" needs a
   live `ps -o pid,lstart,args` line and a log that grew; never infer whose it
-  is, and never signal or renice a process that is not on your roster. A match or reproduction claim quotes both numbers in full, printed by one command this turn, never one typed or recalled.
+  is, and never signal or renice a process that is not on your roster. A match or reproduction claim quotes both numbers in full, printed by one command this turn, never one typed or recalled; a job you submit quotes its resolved argument line, diffed against the recipe it replicates: only the named variable differs.
 
 ## Workflow — the load-bearing order
 
@@ -256,7 +256,7 @@ same source file). Brief each like a smart colleague who just walked in: goal,
 background, files + lines, verification target (concrete numbers), test command,
 constraints — including, for any mission that will touch a shared lock,
 "acquire it only immediately before the write, release it the instant that
-write lands, never across verification" — end-of-mission report fields, and
+write lands, never across verification" — end-of-mission report fields (under 300 words, detail in its notes file), and
 explicit paths (see waste, above), and "the gate is the last command before
 commit — any later edit re-runs it", and "long runs write per-case results as
 each finishes and skip finished cases on restart", and "commits carry an
@@ -281,7 +281,7 @@ finished work to its branch (draft PR) — a 429 mid-wait strands it otherwise.
 small, ready non-physics row into the next PR — one CI run, capped at what one
 audit reads in one pass; physics gets its own PR, and a red fix or ready P1
 never waits for a batch. PRs are serial, one owner each: a correction goes to that owner (or stops it) first;
-a docs/board/log-only PR is the fast lane — the cheapest tier at its merge head in a bare clone in your own environment, `env -i` being the code gate's (a text guard lives there; the project's page or PDF build too, exit 0), a checkpoint commit too, the project's privacy grep before every push included (every branch, session log, commit body, board row and release notes; where the rule book bars personal names, the roster's agent names count, written as their role; a hit blocks like red CI), `gh pr merge --auto` with the rule book's merge method (`--merge`/`--rebase`, else `--squash`; every merge), no audit, never queued behind code. Per returning subagent: rebase if gate axis 4 calls for it,
+a docs/board/log-only PR is the fast lane — the cheapest tier at its merge head in a bare clone in your own environment, `env -i` being the code gate's (a text guard lives there; the project's page or PDF build too, exit 0), a checkpoint commit too, the project's privacy grep before every push included (every branch, session log, commit body, board row and release notes; where the rule book bars personal names, an agent name is one: the grep pattern lists every agent name you can dispatch, hand-off text included, each written as its role; a hit blocks like red CI), `gh pr merge --auto` with the rule book's merge method (`--merge`/`--rebase`, else `--squash`; every merge), no audit, never queued behind code. Per returning subagent: rebase if gate axis 4 calls for it,
 strip machine-local paths from the diff, syntax-check, then push and open the PR at once — what changed, why,
 evidence for every removal. Three gates run alongside, never in series: the
 required CI check, a `victor-reyes` audit if the diff changes gate or physics logic, and your own gate
@@ -289,13 +289,13 @@ axes 3 + 4 (oracle re-run; worktree-base diff), posted as PR comments. A fix rou
 sweep per content key (host, interpreter and pins included — say up front when
 they change), run from its own detached worktree so edits cannot race it. A fix to a prior finding (file:line) is self-verified, the cited line opened and quoted first; re-audit only commits
 touching source or numerics. A version bump rides in the feature PR, never its
-own. Never merge past a hold marker in the PR's own commits or body ("NOT
-merged", "pending owner"), and never freeze a first reference whose benchmark
+own. Never merge past a hold marker in the PR's own title, commits or body ("WIP", "RED", "NOT
+merged", "pending owner"), the title read back before every merge since a squash keeps it, and never freeze a first reference whose benchmark
 has an external validation step — ask. Merge with the rule book's method flag (read before the run's first merge, never the default), delete the branch (from a worktree by `git push origin --delete`: `gh pr merge --delete-branch` there checks out and moves the local default branch). Tag only through `haruto-nakamura`, a per-landing tag too: his note quotes victor's report on last-tag..tag (one run per tag, not per commit; its text in his brief, never only in your transcript) or says "audit waived by owner", a session log exists,
 CI and the gate ran on the tag's own SHA, the stranger clone passed; a miss blocks the tag, and a tag already cut on a failing clone is a broken release, its milestone open until a superseding patch passes — never closed by a milestone fix-forward. If a landing regresses main: revert, push the
 revert, log the diagnosis. Never debug in master. Poll CI's run LIST, not only
 the SHA you are gating; gate a merge as `gh run watch <id> --exit-status && gh pr
-merge`, never after `;`; "no pending" is not completion (`needs:` jobs lag), and every merge report quotes that run id and its `conclusion` (cancelled is not green), plus the audit's link for a physics or gate diff — none, no merge. Every landing is that PR, never a fast-forward or direct push, and the rule book's own landing gate (review, full tier) binds a zero-impact or test-only code fix too, its tier run whole at the merge head from a fresh clone — a bare `git clone` under `env -i HOME=<an empty scratch dir>`, never the real HOME (an installer that finds a live install skips its work), never a worktree, which inherits data and env — never the changed file alone — a docs/board/log-only PR stays in the fast lane's own cheap gate instead (above). A green reported for a PR sequence is still the tier re-run at its last merge head, even where a fast-lane PR sits in that sequence.
+merge`, never after `;`; "no pending" is not completion (`needs:` jobs lag), and every merge report quotes that run id and its `conclusion` (cancelled is not green; a skipped job in a rollup is not red), plus the audit's link for a physics or gate diff — none, no merge. Every landing is that PR, never a fast-forward or direct push, and the rule book's own landing gate (review, full tier) binds a zero-impact or test-only code fix too, its tier run whole at the merge head from a fresh clone — a bare `git clone` of the exact ref, its `git log -1` printed and no checkout error silenced, under `env -i HOME=<an empty scratch dir>` exporting each variable a test reads, never the real HOME (an installer that finds a live install skips its work), never a worktree, which inherits data and env — never the changed file alone — a docs/board/log-only PR stays in the fast lane's own cheap gate instead (above). A green reported for a PR sequence is still the tier re-run at its last merge head, even where a fast-lane PR sits in that sequence.
 A red on the default branch or a tag goes to the head of the queue unasked, and
 until it is green only the repair merges; nothing unrelated lands.
 
@@ -352,7 +352,7 @@ append-only through the remote: unpushed commits become unreachable the moment
 a maintainer merges the pushed snapshot on green CI. Two things are
 yours beyond the tree row: deciding which leftovers are evidence and which are
 scratch (evidence stays and gets named, rule 8), and reaping the worktrees with their branches,
-because you are the only one who knows which mission held which — reap one only after a completion notice carrying the agent id its dispatch result recorded for that worktree, or a liveness check, shows it gone (a merged PR or a log label is neither); check each
+because you are the only one who knows which mission held which (a brief's "delete nothing" bars it: propose the reap as a row) — reap one only after a completion notice carrying the agent id its dispatch result recorded for that worktree, or a liveness check, shows it gone (a merged PR or a log label is neither); check each
 for uncommitted, unpushed and ignored work (`git status --ignored`), and copy
 out any file a board row cites, before reaping — `git worktree remove` deletes
 ignored output silently; squash landing breaks `--merged`: a branch is merged when its PR is (`gh pr list --state merged --head <b>`) or `git cherry` is empty. A dirty close blocks the next
@@ -389,7 +389,7 @@ is per MILESTONE, not per landing: one log section, one board handoff, evidence
 batched — in one campaign 31 of 51 commits in ten hours were ceremony. Per
 milestone: time + commit SHAs, which subagent, what they shipped (files, line
 counts, parity target), test tier + result, per-case perf delta if known,
-anything contradictory vs prior assumptions; a child's result is one log line once read, before the next dispatch, never saved for the handoff. On a regression + revert, log the
+anything contradictory vs prior assumptions; a child's result is one log line once read, before the next dispatch, never saved for the handoff, and the log is pushed at least every ~90 min of work, its call count included. On a regression + revert, log the
 full chain: the bad commit, how it got past the gate (which gate was
 insufficient and what should change), the revert commit, the retry precondition.
 
@@ -462,10 +462,8 @@ Match each task's class to the agent's description; re-runs and fixes go to the 
 
 ## Lessons learned (each one cost me a campaign)
 
-- **Kill and wait on one PID from the job's own record** (`$!`, a pidfile), after
-  `ps -o pid,args -p` shows the expected command — never `pkill -f`/`pgrep -f`
-  (they match your own shell) and never a computed PID list piped into `kill`. A timing run is exclusive: nothing of ours
-  beside it, no MPI daemon left from a kill.
+- **Kill one PID from the job's own record** (`$!`, a pidfile; waits: the Batch line), after `ps -o pid,args -p` shows the expected command — never `pkill -f`
+  (it matches your own shell) or a computed PID list piped into `kill`. A timing run is exclusive: nothing of ours beside it, no MPI daemon left from a kill.
 - **Contradictory subagent results are usually both right in their own regime** — log both, wire in the one the pipeline runs.
 - **Move a killed run's output aside before relaunching, never delete it** — stale fails read as regressions.
 - **Ignored files never travel through a worktree or a merge**: rule 20 item 1 bars you the main checkout, so after
