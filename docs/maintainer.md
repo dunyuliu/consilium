@@ -356,7 +356,8 @@ consilium/
 │   ├── autopilot.md        #   /autopilot        — Wei works the board for a budget
 │   ├── enforce-rules.md    #   /enforce-rules    — seed / audit / codify the rule book
 │   ├── propose.md          #   /propose          — funding proposal end to end
-│   └── implement.md        #   /implement        — research-heavy new feature
+│   ├── implement.md        #   /implement        — research-heavy new feature
+│   └── research.md         #   /research         — research campaign above /autopilot
 ├── agents/            # specialist subagents   (--> ~/.claude/agents/)
 │   ├── elena-hartmann.md   #   Editor in Chief — final scientific authority
 │   ├── ziyan-chen.md       #   senior editor — citations, DOIs, manuscripts
