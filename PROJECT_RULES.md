@@ -86,7 +86,7 @@ Read this list first; jump to a rule only when it is load-bearing.
 | 23a | The dispatch-cost warning tracks the Agent tool exactly | mechanical — Check 20 |
 | 26 | Before removing, weakening, or replacing a signal, measure what it currently catches | mechanical in part — a check could require a before/after count in the commit message; whether the count was measured against the real corpus is judgment |
 | 27 | A restriction does not survive a dispatch hop — restate it in every sub-brief | norm — no mechanism logs dispatch briefs today |
-| 28 | A gate that blocks a correct action is a P1 defect in the machinery, not a reason to wait | norm, since whether a blocked action was *correct* is a judgment call — the override for two of three incidents already exists and is named; the third is open as board row 33 |
+| 28 | A gate that blocks a correct action is a P1 defect in the machinery, not a reason to wait | norm, since whether a blocked action was *correct* is a judgment call — the override for two of three incidents already exists and is named; the third has no open board row |
 
 ---
 
