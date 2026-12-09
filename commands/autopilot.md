@@ -19,8 +19,8 @@ merged surface her report gives no tag and no `no milestone, because`. Then, onl
 main checkout (`git pull --ff-only`) and reports `checkout synced to <sha>`, or why
 not: a dirty tree, another session's live worktree, or — on any other branch —
 the step is skipped with that reason instead of fast-forwarding whatever is
-checked out. Past ~200k context of its own, checked at every wake-up and a hard stop for this session whatever is live (her children stay hers to close), it dispatches nothing more and hands off that turn: a
-brief (live agents, pending relays, board SHA) for the owner to resume in a fresh session. Outside the repo it writes
+checked out. Its own context runs to the owner's auto-compact setting, never a ~200k hand-off of its own: before each wake-up ends, what a compaction would lose (live agents, pending relays, board SHA) is in the board or
+session log, so a compacted or fresh session resumes from the files, and a wake-up that changes nothing is one line. Outside the repo it writes
 nothing without the owner's OK for that write. A pre-written constraint is a claim to re-check, not an order; before you send her an unblock that provisions, links or copies anything, grep the rule book for that operation.
 
 **The queue is the status board the rule book names** — `PATHWAY_FORWARD.md` by default — worked in `prio` order, state as the tiebreak. If this command and the rule book disagree on which file, ask once rather than pick. She writes a row's mechanical update (fresh command output, date); opening, closing and re-scoping rows stay Zofia's (rule 19). A row closes on a command that ran.

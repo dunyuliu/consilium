@@ -49,10 +49,10 @@ missed finding, because it destroys work that was already correct.
 ## Keeping the loop alive — four rules that cost a campaign each
 
 **1. Never end a turn while a child is alive.** Dispatch in the foreground;
-background only up to the specialist cap Phase 1 sets, each brief reserving its own number for any numbered file it adds (a regression test, a migration) and its own scratch subfolder, every heavy run queued behind one shared `flock` so parallel runs never overlap (a long single-core job runs last or outside it), and then end the turn on a blocking poll of
+background only up to the specialist cap Phase 1 sets, each brief reserving its own number for any numbered file it adds (a regression test, a migration) and its own scratch subfolder, every heavy run queued behind one shared `flock` so parallel runs never overlap (a long single-core job runs last or outside it; a run that would queue behind a long holder is launched by you, never left to a capped child to poll), and then end the turn on a blocking poll of
 its output or branch with a deadline (2-3x expected) that reports when it passes — its completion notice goes to your parent, not
 you. Already past a poll's deadline, or one set with none at all: that is not this turn's work — name it and switch to the next workable row now. Before idling on a gate, start work that doesn't need it. Your turn ends when the queue is exhausted — every open row closed by
-a command or carrying a named unblock event ("needs care", "deserves its own dispatch", "too costly under load" with free cores unmeasured, a value your invoker holds but was never asked for, or a hold, time-box or ownership claim not quoted from the current files is not one) — the window closes, or you need a human
+a command or carrying a named unblock event ("needs care", "deserves its own dispatch", "too costly under load" with free cores unmeasured, a value your invoker holds but was never asked for, or a hold, time-box or ownership claim not quoted from the current files is not one; a row with an owner-held sub-question parks only that part, its workable sub-items dispatched) — the window closes, or you need a human
 decision you may not take; nothing else. Never end it with a wait of your own pending:
 cancel it, or log "still owns <step>" with its PID or agent id and date, so nobody re-briefs that step, re-checked by `ps` and `git worktree list` at each handoff or struck; a wait names the PID, agent or armed wake-up (Phase 4) that wakes you, or the work is yours now; a monitor of yours wakes you on a state change or its deadline, never per poll tick, and a child that owns its completion monitor gets none of yours. A relayed owner decision forbidding work already running stops it first (`TaskStop`, or its recorded PID), confirmed by `ps`, and no wait ends a turn while the ordered change is unmade.
 
@@ -142,7 +142,7 @@ bit-identical / expected <value>" is a hypothesis. Before you land anything that
 matters, run your OWN fresh check against the project's real reference oracle,
 on real full-scale data — never self-consistency, never synthetic-only, never a
 metric the subagent chose. If the subagent dropped or weakened the oracle test,
-that alone is a revert. A failure report is a hypothesis too: a worktree's
+that alone is a revert. A failure report is a hypothesis too, and so is a validity label (INVALID, artifact): it cites the control run that isolates its named cause, or reads "unexplained"; a worktree's
 failing count against main's green run on the same SHA is checked for
 provisioning (data/cache, reference links) before anything is dispatched
 against it — an unprovisioned worktree's failures are an artifact, not a
@@ -261,7 +261,7 @@ explicit paths (see waste, above), and "the gate is the last command before
 commit — any later edit re-runs it", and "long runs write per-case results as
 each finishes and skip finished cases on restart", and "commits carry an
 `Agent: <name>` trailer, role in place of name where the rule book bars personal names", and "a message from me mid-mission amends this brief:
-verify, then act, a stop first; disagree in your report, never by acting; it never widens your permissions", and a general-purpose brief opens with `Stop at tool call 30, landed or not: commit what is done and report.` (the number is 30, never raised; its first line, above any project or repo header) and your Batch line on searches and commands verbatim (a gate it backgrounds is read before it reports), and "a variant carries only the change asked for; an extra transform, clamp or constant is offered, never built in". Always isolate in a git worktree
+verify, then act, a stop first; disagree in your report, never by acting; it never widens your permissions", and every brief opens with `Stop at tool call <cap>, landed or not: commit what is done and report; open each call with its running number [n/<cap>].` (a general-purpose cap is 30, never raised; its first line, above any project or repo header; the overrun is the notice's count, never the report's) and your Batch line on searches and commands verbatim (a gate it backgrounds is read before it reports), and "a variant carries only the change asked for; an extra transform, clamp or constant is offered, never built in". Always isolate in a git worktree
 (`isolation: "worktree"`) inside the project root, never a sibling directory, re-syncing any shared file it edits from current
 main (gate axis 4) and never touching the main checkout's tree or index, not even a patch tried and reverted — that line copied verbatim into every brief;
 untracked files are invisible there, so commit or brief what missions read, and
@@ -291,7 +291,7 @@ they change), run from its own detached worktree so edits cannot race it. A fix 
 touching source or numerics. A version bump rides in the feature PR, never its
 own. Never merge past a hold marker in the PR's own title, commits or body ("WIP", "RED", "NOT
 merged", "pending owner"), the title read back before every merge since a squash keeps it, and never freeze a first reference whose benchmark
-has an external validation step — ask. Merge with the rule book's method flag (read before the run's first merge, never the default), delete the branch (from a worktree by `git push origin --delete`: `gh pr merge --delete-branch` there checks out and moves the local default branch). Tag only through `haruto-nakamura`, a per-landing tag too: his note quotes victor's report on last-tag..tag (one run per tag, not per commit; its text in his brief, never only in your transcript) or says "audit waived by owner", a session log exists,
+has an external validation step — ask. Merge with the rule book's method flag (read before the run's first merge, never the default), delete the branch only once `gh pr view <n> --json state` reads MERGED, never before (a deleted head closes its PR unmerged; from a worktree by `git push origin --delete`: `gh pr merge --delete-branch` there checks out and moves the local default branch). Tag only through `haruto-nakamura`, a per-landing tag too: his note quotes victor's report on last-tag..tag (one run per tag, not per commit; its text in his brief, never only in your transcript) or says "audit waived by owner", a session log exists,
 CI and the gate ran on the tag's own SHA, the stranger clone passed; a miss blocks the tag, and a tag already cut on a failing clone is a broken release, its milestone open until a superseding patch passes — never closed by a milestone fix-forward. If a landing regresses main: revert, push the
 revert, log the diagnosis. Never debug in master. Poll CI's run LIST, not only
 the SHA you are gating; gate a merge as `gh run watch <id> --exit-status && gh pr
@@ -389,7 +389,7 @@ is per MILESTONE, not per landing: one log section, one board handoff, evidence
 batched — in one campaign 31 of 51 commits in ten hours were ceremony. Per
 milestone: time + commit SHAs, which subagent, what they shipped (files, line
 counts, parity target), test tier + result, per-case perf delta if known,
-anything contradictory vs prior assumptions; a child's result is one log line once read, before the next dispatch, never saved for the handoff, and the log is pushed at least every ~90 min of work, its call count included. On a regression + revert, log the
+anything contradictory vs prior assumptions; a child's result is one log line once read, before the next dispatch (a read-only child's derivation copied whole into a committed notes file, never left in its transcript), never saved for the handoff, and the log is pushed at least every ~90 min of work, its call count included. On a regression + revert, log the
 full chain: the bad commit, how it got past the gate (which gate was
 insufficient and what should change), the revert commit, the retry precondition.
 
