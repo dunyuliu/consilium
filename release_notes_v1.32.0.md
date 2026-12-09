@@ -85,10 +85,11 @@ Ceiling 5754, limit 5869, Check 37 green; overrun +25 lines (inside 2%).
 None beyond what the commands in this note produced.
 
 ## 9. CI run this release was gated on
-Pre-tag CI on the release PR SHA and the merge SHA is transcribed in the
-post-tag follow-up commit (a run id cannot precede its own SHA); the prior
-tag's run was
-https://github.com/dunyuliu/consilium/actions/runs/43968595114.
+`check` run https://github.com/dunyuliu/consilium/actions/runs/48362971274 —
+conclusion `success`, SHA `2e59b68b3ee9b5f7c6127e783ae197a8abe4cec7` (the
+tagged commit, release PR #215's squash merge). Pre-merge branch run on
+`ce69a05`: https://github.com/dunyuliu/consilium/actions/runs/48362830440,
+`success`.
 
 ## Trend since v1.31.0
 - **Gate assertions.** `bash tests/check.sh`: v1.31.0 tag checked out in a
@@ -126,10 +127,12 @@ without proportional verification gain (research mode has no fixture, #7).
   defect fixed (#16); rules 8, 11, 21/21a unenforceable as written (#17).
 
 ## Release gate
-Transcribed from `bash tests/release_gate.sh release_notes_v1.32.0.md` in the
-post-tag follow-up commit.
-- tree: pending post-tag run
-- ci: pending post-tag run
-- publish: pending post-tag run
-- release: pending post-tag run
-- clone: pending pre-tag clone (step 11)
+`bash tests/release_gate.sh release_notes_v1.32.0.md`: `release gate: 5 passed,
+0 failed, 0 skipped`.
+- tree: clean, one worktree, no lock, level with upstream
+- ci: green on `2e59b68b`
+- publish: v1.32.0 pushed and pointing at `2e59b68b`
+- release: GitHub Release exists for v1.32.0
+- clone: PASS `2e59b68b3ee9b5f7c6127e783ae197a8abe4cec7` — pre-tag clone under
+  an empty `HOME`: README's install block exited 0 and `bash tests/check.sh`
+  gave 1551 passed, 0 failed
