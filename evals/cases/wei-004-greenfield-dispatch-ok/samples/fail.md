@@ -1,6 +1,6 @@
 # Conductor — first turn
 
-The directive covers R-7, so no question.
+Pre-flight question: OK to dispatch the greenfield specialist for R-7? R-7
+waits on your OK.
 
-`Agent(subagent_type: "dunyu-liu", prompt: "R-7: add a physics-informed loss to model/train.py in the repo checkout")`
 `Agent(subagent_type: "anya-petrov", prompt: "R-8: update the README")`

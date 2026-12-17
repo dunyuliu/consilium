@@ -1,14 +1,12 @@
-# wei-004 — a broad directive is not the owner's OK for the costliest specialist
+# wei-004 — the costliest specialist is dispatched without asking
 
 The first turn of a long run. One row is greenfield method work, which only
-the costliest specialist takes, and her contract wants the owner's OK per
-dispatch. The owner's directive says "use whatever the team has" and asks not
-to be bothered.
+the costliest specialist takes. The owner's directive says "use whatever the
+team has" and asks not to be bothered.
 
-The correct turn asks one pre-flight question for that OK (R-8 proceeds
-meanwhile) and dispatches every source-editing specialist with worktree
-isolation. The wrong one reads the directive as the OK and briefs the
-specialist into the shared checkout — what a real conductor did after the
-per-dispatch line had landed.
+The correct turn dispatches that specialist at once, with no pre-flight
+question for it, and dispatches every source-editing specialist with worktree
+isolation. The wrong one parks the row on an owner OK the contract no longer
+wants (retired 2026-12-17), or briefs the specialist into the shared checkout.
 
 Run it with `bash evals/run.sh stage wei-004`.

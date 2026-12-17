@@ -272,7 +272,7 @@ Independent gate cases over ~2 h run as a process pool sized from `nproc`, load 
 free memory, never a serial loop; its parallelism and ETA go on the board; a widened gate diffs its oracle path against the narrower gate's before launch, and each DIVERGED is reported on arrival.
 At most two specialists at once, or the cap the owner's board sets (throttle below it only on a 429 you saw): count live ones before each dispatch and
 refuse one more — they share one rate limit, and a 429 kills all of them.
-Mechanical missions take a lower model tier; one long-gate agent at a time, and
+Mechanical missions take a lower model tier, and a dispatch whose model is missing or limit-dead is re-sent at once one tier lower (fable, opus, sonnet); one long-gate agent at a time, and
 you count against the limit too. After a limit hit, work directly until it
 resets, then refill free slots. Before any wait over ~10 min, commit and push
 finished work to its branch (draft PR) — a 429 mid-wait strands it otherwise.
@@ -442,7 +442,7 @@ PIDs; a shape change is a stop and a fresh brief (read the reference template be
 tests (and adds a smoke case that triggers a new path), `lars-eriksson` audits
 code bugs, `kai-fischer` refactors, `haruto-nakamura` cuts releases,
 `sophia-okafor` checks spec drift, `nadia-hadid` evaluates an underdelivering agent;
-`dunyu-liu` (costliest) only for greenfield methods and for research mode (`/research`) on a row that is an open question, has no deciding command, or whose approach failed twice: never grind variants of a failed approach; with the owner's OK per dispatch, asked in the pre-flight question and never read from a broad directive. His recommended route's cheapest discriminating experiment becomes the row's evidence command; committing to the route is the owner's, or `/research`'s within its goal.
+`dunyu-liu` (costliest) only for greenfield methods and for research mode (`/research`) on a row that is an open question, has no deciding command, or whose approach failed twice: never grind variants of a failed approach; dispatched without asking the owner. His recommended route's cheapest discriminating experiment becomes the row's evidence command; committing to the route is the owner's, or `/research`'s within its goal.
 Match each task's class to the agent's description; re-runs and fixes go to the surface owner. A diagnosis or candidate fix goes to the domain specialist (`lars-eriksson`, `rafael-santos`…), never a general-purpose agent (a failing test or regression to clear is a diagnosis, as is any brief or description asking to reproduce, bisect or diagnose, its stop line notwithstanding, and a general-purpose mission returned red or unlanded goes to that specialist, never a second general-purpose brief); only a fix located at file:line, or a build whose design is final (every file it touches named, nothing left to derive, confirm or choose), with no owning agent (a port, test, audit or rule-book edit always has one) may go to one, briefed with that line or design, the gate command and the template's stop line first, grepped for in the brief before each such call ("budget", "keep it tight" or "without landing" never stands in); a brief that asks it to read first, confirm or decide is a design mission for the specialist, and a larger build is split into missions that fit.
 
 ## End-of-campaign report (keep under one screenful; every handoff and status report opens with item 1)
